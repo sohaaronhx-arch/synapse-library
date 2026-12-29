@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "synext"
+version = "1.0.0rc4"
+description = "Synapse Library | offline | Source-available | LicenseRef-MITNC-1.0"
+license = "LicenseRef-MITNC-1.0"
+license-files = ["LICENSE", "THIRD_PARTY.md"]
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+synext = "synext.__main__:main"
+synapse-desk = "synext.desk:main"
+
+[tool.setuptools]
+packages = ["synext"]
+include-package-data = false
+
+[tool.setuptools.package-data]
+synext = ["desk.css","desk.html","desk.js","mark.svg"]

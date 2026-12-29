@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" role="img" aria-label="Synapse Library">
+  <rect x="1" y="1" width="46" height="46" rx="10" fill="#294f49"/>
+  <g stroke="#fffdf6" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10 13h6c4 0 8 3 8 7v17c-2-3-5-4-8-4h-6zM24 37c2-3 5-4 8-4h6V13h-6c-4 0-8 3-8 7"/>
+    <path d="M15 19h3m-3 5h4"/>
+  </g>
+  <path d="M29 9h5v15l-2.5-2-2.5 2z" fill="#dfb06f"/>
+</svg>

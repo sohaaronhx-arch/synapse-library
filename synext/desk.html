@@ -1,0 +1,117 @@
+<!doctype html><html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>S.Y.N.A.P.S.E. · 外置图书馆</title><link rel="icon" href="/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="/desk.css"></head>
+<body><aside><div class="brand"><img src="/mark.svg" width="42" height="42" alt=""><div>S.Y.N.A.P.S.E.<small>外置图书馆</small></div></div>
+<label class="ws">当前工作区<select id="workspace"></select></label>
+<nav><button data-page="ask">问图书馆</button><button data-page="write">写入知识</button><button data-page="shelf">查阅与修订</button><button data-page="learn">规则实验</button><button data-page="backup">备份与状态</button><button data-page="transfer">知识迁移中心</button><button data-page="access">AI 接入与权限</button></nav>
+<button id="visit" class="tourbtn">分步演示 <span>↗</span></button>
+<footer><span class="light"></span>本机运行 · CPU<br><span>CP013　/　v1.0.0-rc.4</span><button id="quit">关闭服务</button></footer></aside>
+<main><header><div><div class="over">SYNAPSE LIBRARY　 /　 个人工作台</div><h1 id="heading"></h1></div><div class="rev" id="rev"></div></header>
+<div id="notice" role="status" hidden></div>
+<div class="demoBar" hidden><b>演示库</b>　模拟数据单独保存，写入个人资料前请切回个人库。<button data-page="tour">返回演示</button></div>
+<section id="transfer" hidden>
+<div class="lifeIntro"><div class="over" id="libBadge">本机资料</div><h2 id="lifeTitle">选择你的图书馆</h2><p id="libSummary"></p><div class="location" id="where"></div><details id="policyInfo"><summary>版本、实例和接入协议</summary><pre id="identityInfo"></pre></details></div>
+<div id="discovery"></div>
+<article id="steps"><div class="rail"><strong>1　检查</strong><strong>2　验证副本</strong><strong>3　确认切换</strong></div>
+<form id="lifePlan">
+<label>要做什么<select id="action12">
+<option value="new">新建图书馆</option><option value="open">打开已有图书馆</option>
+<option value="restore">从完整或增量备份恢复</option><option value="upgrade">迁移或升级旧知识库</option>
+<option value="move">复制当前库到新位置</option><option value="rollback">回到上一个图书馆</option>
+<option value="legacy">从旧版 KCR 回执恢复</option></select></label>
+<p id="kindNote"></p><label id="srcRow"><span id="srcTitle">来源</span><input id="origin12" autocomplete="off" spellcheck="false"></label>
+<label id="pinRow">独立保存的清单 SHA-256<input id="hash12" autocomplete="off" spellcheck="false"></label>
+<div id="oldRows"><label>粘贴旧版完整回执，多个回执用 JSON 数组按先后顺序排列<textarea rows="4" id="receipts12" spellcheck="false"></textarea></label>
+<label>独立保存的最终 end 数组<input id="last12" spellcheck="false"></label></div>
+<label id="dstRow">新目录的绝对路径（上级目录须存在）<input id="target12" autocomplete="off" spellcheck="false"></label>
+<label id="indexRow">检索模式<select id="index13"><option value="preserve">沿用源库设置（新库采用启动设置）</option><option value="light">轻量模式 · 不建全文索引</option><option value="full">全文索引 · 需要 SQLite FTS5</option></select></label>
+<label class="check"><input type="checkbox" id="consent12" required>我确认所选路径和资料来源，允许在本机核验并按上述选择操作。</label>
+<div class="row"><button class="primary" id="preview12">检查并预览</button><button id="useLast12" type="button">使用最近的本机清单</button></div>
+</form>
+<div id="lifeResult" aria-live="polite"></div>
+<div class="row" id="lifeButtons" hidden><button class="primary" id="prepare12" hidden>执行并验证</button><button class="primary" id="switch12" hidden>确认切换</button><button id="cancel12">取消切换</button></div>
+<p class="lifeHint">原库和已完成的副本将保留。复制、恢复或回滚不会自动合并差异。请分别保护备份和外部摘要。</p></article>
+<article><h3>要换一台电脑？</h3><p>在「备份与状态」保存完整备份，把备份目录复制到新机器，另存清单摘要。在这里选择恢复，核对实例号和历史终点，再切换。模型授权需要重新配置。</p></article>
+</section>
+<section id="ask" hidden>
+<div class="hero"><div class="over">KNOWLEDGE DESK</div><h2>查找有证据支持的答案</h2><p>支持中英文提问。答案会列出关联证据，待核实的记录请到「查阅与修订」查看。</p>
+<form id="askForm"><div class="search"><input id="question" aria-label="问题" required autocomplete="off" placeholder="例如，青瓷碗是什么颜色？"><button class="primary">提问 ↗</button></div>
+<div class="row"><label class="check"><input type="checkbox" id="strict">至少两组独立观测</label><label class="check"><input type="checkbox" id="reaudit">要求外部复核单</label><button type="button" class="link" id="clearFocus">清除指代</button><span id="focus"></span></div></form>
+<div class="chips"><button>青瓷碗是什么颜色？</button><button>What tint is the celadon bowl?</button><button>它在哪里？</button></div></div>
+<div id="answer" aria-live="polite"></div>
+<div class="two"><article><div class="over">01　/　从空库开始</div><h3>登记一条事实</h3><p>输入对象、别名和观测原文。待核实的记录可以查阅，不会用于回答。</p><button data-page="write">写入知识 →</button></article><article><div class="over">02　/　完整示例</div><h3>体验证据如何改变答案</h3><p>在独立演示库里，逐步观察转载、冲突、修正、撤回与规则恢复。</p><button data-page="tour">开始分步演示 →</button></article></div>
+<article><div class="over">CP013　/　隔离样例</div><h3>一条证据怎么恢复，一条规则怎么改正？</h3><p>使用临时模拟库，检查同源误合并和两个模式的反例。关闭后不保留模拟记录。</p><button id="liveLab">运行两项实验</button><div id="labResult" aria-live="polite"></div></article>
+<details><summary>结构化查询 · SYN-KQ/1</summary><p>本接口返回只读检索结果。未接入实时语言模型。开放问法可能需要澄清。</p><form id="portForm"><textarea id="packet" rows="4" required></textarea><button>运行只读查询</button></form><pre id="portOut"></pre></details>
+</section>
+<section id="write" hidden><article><h2 id="formTitle">新建知识记录</h2><p>可先存入候选区。只有经过人工核实的原始记录才能作为事实证据。文档、经验和长期记忆分开保存。</p>
+<form id="inputForm"><div class="grid">
+<label>分类<select name="kind"><option value="fact">事实</option><option value="document">文档</option><option value="experience">经验</option><option value="memory">长期记忆</option><option value="hypothesis">假设</option><option value="rule">规则草案</option><option value="skill">技能说明</option></select></label>
+<label>对象或标题<input name="entity" placeholder="青瓷碗" required></label>
+<label>中英文别名，用逗号分隔<input name="aliases" placeholder="celadon bowl, 小碗"></label>
+<label>属性或条目名<input name="relation" placeholder="颜色、位置、章节" required></label>
+<label>取值或摘要<input name="value" placeholder="蓝色" required></label>
+<label>来源<input name="src" placeholder="色卡复测组 A" required></label>
+<label class="wide">原始记录或文档正文<textarea name="body" rows="3" placeholder="填写实际观察和原文，例如色卡复测记录。相同原件不会被重复计证。"></textarea></label>
+<label>原始采集编号<input name="capture" placeholder="A01"></label><label>台账核对编号<input name="receipt" placeholder="从独立台账核对原始编号"></label>
+</div><details><summary>适用条件、时间与共同上游</summary><div class="grid">
+<label>条件<input name="condition" placeholder="夜间、冬季、夏季，或留空"></label><label>共同依据，逗号分隔<input name="common" placeholder="批次、共用校准编号"></label>
+<label>有效期起点<input name="lo" type="number" value="0" min="0"></label><label>有效期终点，不包含该值<input name="hi" type="number" min="1" placeholder="不限"></label>
+<label class="wide">必须有效的上游观测 UID<input name="requires" placeholder="多个 UID 用逗号分隔，缺失则暂停应用"></label>
+<label class="wide">台账中的原件 SHA-256，可选<input name="receipt_digest"></label>
+<label class="check"><input name="new" type="checkbox">这是另一个同名对象</label></div></details>
+<label class="check approve"><input name="checked" type="checkbox">我已查阅原始材料，确认对象、取值和采集编号。</label>
+<p>这是人工声明。程序无法独立鉴定物理世界或台账的真实性。假设、规则草案与技能说明只进入候选区。</p>
+<div class="row"><button class="primary" id="save">保存记录</button><button type="button" id="reset">取消编辑</button></div></form></article></section>
+<section id="shelf" hidden><form class="row" id="search"><input id="filter" placeholder="查名称、关键词、来源或文档正文"><select id="kindFilter" aria-label="分类"><option value="">全部分类</option></select><button class="primary">查找</button></form><p id="found"></p><div id="records"></div><div class="row"><button id="prev">上一页</button><button id="more">下一页</button></div></section>
+<section id="learn" hidden>
+<article><div class="over">CP013　/　组合规则</div><h2>同一次读数，两种工作模式</h2><p>为两种模式分别学习分界。不同模型在当前输入存在分歧时暂停预测。</p>
+<form id="gridQuery" class="row"><input name="series" aria-label="组合台架" value="G2" required><select name="mode" aria-label="选择模式"><option value="0">模式 0</option><option value="1">模式 1</option></select><input type="number" min="0" max="99" value="60" name="x" aria-label="组合读数" required><button class="primary">检查预测与缺失证据</button></form>
+<details><summary>提交组合样本</summary><p>每行按 模式 | 输入 | high 或 low | train 或 verify | 来源 | 采集号 | 独立台账号 填写。只有核实且编号一致的样本进入学习。</p>
+<form id="gridAdd"><div class="grid"><label>台架<input name="series" value="G2" required></label><label>模型<input name="model" value="west" required></label></div><label>样本<textarea name="rows" rows="5" required placeholder="0 | 47 | low | train | 站甲 | T47 | T47"></textarea></label><label class="check"><input name="checked" type="checkbox">已核对原始证据与台账</label><button>保存并重验</button></form></details>
+<div id="gridResult" aria-live="polite"></div></article><article><div class="over">BOUNDED INDUCTION</div><h2>台架信号实验</h2><p>在 0 至 99 中学习一条高低信号分界。训练集需要两种信号。独立验证集至少有四个不同输入，覆盖分界两侧，来源和输入与训练集分开。</p>
+<form id="samples"><label>输入记录，每行一条<textarea name="lines" rows="5" required placeholder="台架 A1 读数=47 信号=低&#10;Rig A1 input=60 signal=high"></textarea></label>
+<div class="grid"><label>用途<select name="partition"><option value="train">训练</option><option value="verify">独立验证</option></select></label><label>批次标识<input name="batch" required placeholder="本次实验编号"></label></div><p>可在每行末尾追加「 | 实际来源 | 采集编号」。如果留空，程序仅在练习模式中生成模拟来源，不能视为真实传感器验证。</p>
+<label class="check"><input name="checked" type="checkbox">确认样本，开始此台架的有限学习</label><button class="primary">加入样本</button></form>
+<details><summary>如何复现示例</summary><p>建议先运行分步演示。手动输入时可用训练读数 2、47、60、74，验证读数 1、49、50、99，低于 50 标低，其余标高。发现反例后再增加训练读数 48、51。</p></details>
+<div id="learnOut"></div></article>
+<article><h3>检查当前规则</h3><form id="predict" class="row"><input aria-label="台架" name="series" value="A1" required><input name="x" aria-label="输入读数" type="number" min="0" max="99" value="73" required><button>预测</button></form><div id="prediction"></div></article></section>
+<section id="backup" hidden><div id="metrics"></div><article><h2>增量备份</h2><p>默认导出 KCR 无损备份，不生成镜像。事件号填 0 可导出完整快照。增量备份须接在上一次结束的事件号之后。完整保存 backups 目录里的 .kcr 和清单 JSON。请将 manifest_sha256 独立保管。</p>
+<form id="copy" class="row"><label>上一份备份结束的事件号<input type="number" min="0" value="0" required id="after"></label><button class="primary">导出到本机</button></form><pre id="snapshot"></pre>
+<details><summary>恢复到新的数据库</summary><p>打开知识迁移中心，选择从备份恢复。指定最新清单和独立保存的 SHA-256，或选择旧版 KCR 并提供原回执。预览后核验，再确认切换。请先退出演示库。</p><button type="button" data-page="transfer">前往知识迁移中心</button></details></article>
+<article><h3>逻辑时钟</h3><p>只向前推进。历史时间仍能显式查询，已撤回的证据不重新发布。</p><form class="row" id="clock"><input type="number" min="0" id="time" required><button>推进时钟</button></form></article>
+<article><div class="over">CP013　/　证据复核</div><h3>检查来源与误合并</h3><p>从记录详情复制观测 UID。核对台账沿革后，先取得独立渠道的复核单和摘要。只有历史台账上的误关联可拆分。</p>
+<form class="row" id="reviewInfo"><input name="uid" placeholder="观测 UID" required><button>查看历史关联</button></form><pre id="inspection"></pre>
+<form id="reviewForm"><label>复核单 JSON<textarea rows="4" name="packet" required></textarea></label><label>外部提供的 SHA-256<input name="digest" required></label><button>预览影响</button></form>
+<div id="reviewEffect" aria-live="polite"></div><button id="reviewCommit" hidden>确认提交这份复核单</button></article>
+<article><h3>来源与观测</h3><form id="station"><div class="grid"><label>来源<input name="src" required></label><label>处置<select name="action"><option value="hold">暂停该来源</option><option value="release">复核后恢复</option></select></label></div><label>处理依据<input name="reason" required></label><button>记录来源决策</button></form>
+<details><summary>导入独立来源台账</summary><p>每次导入替换该来源的全部有效清单，缺失或不匹配的观测暂停应用。先备份，再按接口说明核对版本与摘要。</p><form id="bookForm"><label>来源清单 JSON<textarea name="manifest" rows="4" required></textarea></label><label>独立渠道提供的清单 SHA-256<input name="digest" required></label><button>核对并登记</button></form></details>
+<details><summary>补登记共同上游</summary><form id="link"><label>子观测 UID<input name="child" required></label><label>依赖的原始观测 UID<input name="parent" required></label><label>发现依据<input name="reason" required></label><button>添加上游关联</button></form></details></article></section>
+<section id="access" hidden>
+<div class="row split"><div><div class="over">本机授权 · SYN-AUTH/1</div><h2>已登记的身份</h2></div><button id="reloadGrants">刷新状态</button></div>
+<div id="grantList"></div>
+<article id="grantEditor">
+<h2 id="grantTitle">新建授权</h2>
+<p>仅适用于当前库。每个 AI 单独登记。写入内容进入候选区，默认只能修订和撤回本身份的有效候选。</p>
+<form id="grantForm" autocomplete="off">
+<div class="grid">
+<label>身份名称<input id="agentName" placeholder="例如，资料整理助手" required maxlength="60"></label>
+<label>有效期<select id="agentTTL"><option value="86400">24 小时</option><option value="3600">1 小时</option><option value="2592000">30 天</option><option value="0">长期有效，直至撤销或切换库</option></select></label>
+<label class="wide">权限预设<select id="level">
+<option value="0">P0　禁止访问</option><option value="1" selected>P1　查阅和检索</option>
+<option value="2">P2　增加写入及导入</option><option value="3">P3　增加修订</option><option value="4">P4　增加逻辑撤回</option>
+<option value="custom">自定义</option></select></label></div>
+<fieldset><legend>允许操作</legend><div id="grantActions" class="picks"></div></fieldset>
+<fieldset><legend>知识分类</legend><div id="grantKinds" class="picks"></div></fieldset>
+<details><summary>单独委托管理已有记录</summary>
+<label>记录编号，以逗号分隔，最多 32 条<input id="delegated" placeholder="留空表示仅管理自己的候选"></label>
+<p>须勾选修订或撤回并限定分类。授权作用于指定版本。修订会撤回旧版并生成待核实候选，依赖原证据的回答可能暂停。共用采集组及实验样本请人工处理。</p></details>
+<div class="row"><button id="saveGrant" class="primary">核对并签发</button><button id="clearGrant" type="button">重置</button></div>
+</form>
+<div id="newSecret" hidden><h3>凭据只在这里显示一次</h3><p>请交给受信任的本机程序。请勿写入对话、日志、网址或截图。</p>
+<code id="secret"></code><button id="forgetKey">已保存，隐藏凭据</button></div>
+</article>
+<article><h2>连接到本机</h2><p>客户端使用下方地址和自己的 Bearer 凭据。重启后端口会变化。P5 配置、授权、迁移和备份由所有者单独管理。</p><code id="agentAddress"></code><p id="agentScope"></p><p>已有的只读接入仍使用 SYN-MANAGED/1。不要把工作台地址交给 AI。</p></article>
+<article><h2>待核实请求</h2><p>列出最近 30 条仍有效的候选请求。核实前请查阅独立来源。</p><div id="requests"></div></article>
+<details id="auditDetails"><summary>本机访问与授权审计</summary><pre id="accessLog"></pre><button id="olderAudit">查看更早记录</button></details>
+</section>
+<section id="tour" hidden><article class="guide"><div id="step"></div><button id="advance" class="primary">下一步</button> <button id="fresh">新建演示库</button></article><div id="trail"></div></section>
+<dialog id="detail"><div class="row"><h2>记录与证据链</h2><button id="dismiss">关闭</button></div><div id="actions"></div><pre id="trace"></pre></dialog>
+</main><script src="/desk.js"></script></body></html>
